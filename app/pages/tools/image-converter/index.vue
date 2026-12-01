@@ -1,18 +1,5 @@
 <!--TODO:  RE STYLING THE PART WHERE THERE ALL THE BUTTONS THAT LEADS TO DIFFERENT FUNCTIONALITY-->
 <script setup lang="ts">
-/**  
-jpeg → png ----> done
-png → jpeg ----> done
-png → webp ----> done
-jpeg → webp ----> done
-webp → png
-webp → jpeg
-webp → avif
-jpeg → avif
-png → avif
-*/
-
-import { ref, onMounted } from 'vue';
 import JpegIcon from "@/assets/icons/ImageIcons/JpegIcon.vue"
 import PngIcon from "@/assets/icons/ImageIcons/PngIcon.vue"
 import WebpIcon from '~/assets/icons/ImageIcons/WebpIcon.vue';
@@ -126,7 +113,7 @@ const WebpImageOperations: ImageOperation[] = [
             </article>
             <article class="h-auto w-full relative flex flex-wrap justify-center gap-5 py-6">
                 <NuxtLink v-for="operations in PngimageOperations" :key="operations.id"
-                    :to="`image-converter/${operations.id}`">
+                    :to="`image-converter/png_actions/${operations.id}`">
                     <div
                         class="container h-80 w-96  border border-gray-600 rounded-2xl  grid grid-rows-2 overflow-hidden    ">
                         <div id="logo"
@@ -155,7 +142,7 @@ const WebpImageOperations: ImageOperation[] = [
             </article>
             <article class="h-auto w-full relative flex flex-wrap justify-center gap-5 py-6">
                 <NuxtLink v-for="operations in JpegImageOperations" :key="operations.id"
-                    :to="`image-converter/${operations.id}`">
+                    :to="`image-converter/jpeg_actions/${operations.id}`">
                     <div class="container border border-gray-600 rounded-2xl  grid grid-rows-2 overflow-hidden    ">
                         <div id="logo"
                             class="row-span-1 w-full relative overflow-hidden flex items-center justify-center gap-2.5">
@@ -182,7 +169,7 @@ const WebpImageOperations: ImageOperation[] = [
             </article>
             <article class="h-auto w-full relative flex flex-wrap justify-center gap-5 py-6">
                 <NuxtLink v-for="operations in WebpImageOperations" :key="operations.id"
-                    :to="`image-converter/${operations.id}`">
+                    :to="`image-converter/webp_actions/${operations.id}`">
                     <div class="container  border border-gray-600 rounded-2xl  grid grid-rows-2 overflow-hidden    ">
                         <div id="logo"
                             class="row-span-1 w-full relative overflow-hidden flex items-center justify-center gap-2.5">

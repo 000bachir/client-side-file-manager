@@ -4,10 +4,10 @@
 
 <script setup lang="ts">
 
-import { LoadImage } from './ImageUtils/loadImage'
-import DropZone from '../components/DropZone.vue'
-import { FormatSize } from './ImageUtils/FormatSize'
-import type { Result } from './ImageUtils/Results'
+import { LoadImage } from '../ImageUtils/loadImage.js' 
+import DropZone from '../../components/DropZone.vue' 
+import { FormatSize } from '../ImageUtils/FormatSize' 
+import type { Result } from '../ImageUtils/Results' 
 
 const results = ref<Result[]>([])
 const quality = ref(0.9)
@@ -41,12 +41,7 @@ async function convertToJpeg(file: File, quality: number = 0.9): Promise<Blob> {
     })
   }
 }
-// FIX: replaces onFileUpload. It now receives files from DropZone's `add` event
-// instead of reading a hidden input that was never bound.
-// Removed: the PNG-only check (the dropzone already filters to images and canvas
-// converts any image the browser can decode), the duplicate preview-canvas block
-// (it had the invalid fillStyle "fffff" and loaded the image a second time),
-// and the single-file limitation.
+
 
 async function onAdd(files: File[]) {
   for (const file of files) {

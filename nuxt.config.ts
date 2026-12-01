@@ -19,6 +19,9 @@ export default defineNuxtConfig({
     plugins: [
       tailwindcss()
     ],
+    optimizeDeps : {
+      exclude : ["@jsquash/avif"]
+    },
   },
   modules: ["@nuxt/ui", '@nuxt/test-utils/module',
   ]
