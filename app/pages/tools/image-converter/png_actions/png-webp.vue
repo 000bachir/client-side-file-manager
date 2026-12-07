@@ -28,17 +28,14 @@ async function convertCanvasToWebp(file: File): Promise<Blob> {
     // 1. Load the uploaded image
     const image = await LoadImage(file);
 
-    // 2. Check whether the image has valid dimensions
-    if (!image.naturalHeight || !image.naturalWidth) {
-        throw new Error("Image has no dimensions");
-    }
+
 
     // 3. Create a new canvas element
     const canvas = document.createElement("canvas");
 
     // 4. Set the canvas dimensions to match the original image
-    canvas.width = image.naturalWidth;
-    canvas.height = image.naturalHeight;
+    canvas.width = image.width;
+    canvas.height = image.height;
 
     // 5. Get the canvas 2D rendering context
     const context = canvas.getContext("2d");

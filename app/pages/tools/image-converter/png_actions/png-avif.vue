@@ -33,18 +33,12 @@ async function convertPngToAvif(file: File): Promise<Blob> {
 
     // load the image
     const image = await LoadImage(file)
-
-    // check if the dimensions are valid : 
-    if (!image.naturalHeight || !image.naturalWidth) {
-        throw new Error("File has no coherant dimensions")
-    }
-
     // create a canvas : 
     const canvas: HTMLCanvasElement = document.createElement("canvas")
 
     // set it width and height to the image dimensions 
-    canvas.width = image.naturalWidth;
-    canvas.height = image.naturalHeight;
+    canvas.width = image.width;
+    canvas.height = image.height;
     // get the canvas context : 
     let ctx = canvas.getContext("2d");
     if (!ctx) {

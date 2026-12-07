@@ -17,12 +17,10 @@ let nextId = 0
 
 async function convertToJpeg(file: File, quality: number = 0.9): Promise<Blob> {
   const image = await LoadImage(file);
-  if (!image.naturalHeight || !image.naturalWidth) {
-    throw new Error("Image has no dimensions\n")
-  }
+  
   const canvas = document.createElement('canvas')
-  canvas.width = image.naturalWidth;
-  canvas.height = image.naturalHeight;
+  canvas.width = image.width;
+  canvas.height = image.height;
 
   const context = canvas.getContext("2d");
   if (!context) {

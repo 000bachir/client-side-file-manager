@@ -1,79 +1,87 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-
-
 import DropZone from '../../components/DropZone.vue';
 import type { Result } from '../ImageUtils/Results.js';
-import { IsImage } from '../ImageUtils/GetExtension.js';
-import { CheckFileType } from '../ImageUtils/AllowedFiles.js';
 import { FormatSize } from '../ImageUtils/FormatSize.js';
 let results = ref<Result[]>([]);
-let nextId : number = 0
+let nextId: number = 0
 
 
-async function jpegToPng(file : File) : Promise<Blob>{
-    const bitMapImage = await createImageBitmap(file);
-    const canvas = document.createElement("canvas")
-    canvas.width = bitMapImage.width; 
-    canvas.height = bitMapImage.height; 
-    // getting the context 
-    let ctx : CanvasRenderingContext2D | null = canvas.getContext("2d");
-    if(!ctx){
-        throw new Error("could not retreive the context 2d")
-    }else {
-        ctx.drawImage(bitMapImage , 0 , 0)
+async function jpegToPng(file: File): Promise<Blob> {
+  const bitmap = await createImageBitmap(file);
+
+  try {
+    const canvas = document.createElement("canvas");
+
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) {
+      throw new Error("Could not retrieve 2D context");
     }
-    return new Promise((resolve , reject)=>{
-        canvas.toBlob((blob)=>{
-            if(!blob){
-                reject(new Error("Error blob is missing"))
-            }
-            //@ts-ignore
-            resolve(blob)
-        })
-    })
-}
 
-async function onAdd(files : File[]){
-    for(const file of files){
-        const item = reactive<Result>({
-            id : nextId++,
-            name : file.name.replace(/\.[^.]+$/, '') + ".jpeg",
-            status : "converting" , 
-            originalSize : file.size
-        })
-        results.value.push(item)
+    ctx.drawImage(bitmap, 0, 0);
 
-        try {
-            const blob = await jpegToPng(file)
-            item.url = URL.createObjectURL(blob);
-            item.newSize = blob.size; 
-            item.status = "done";
-        }catch(error){
-            console.error(error)
-            item.status = "error"
+    const blob = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          reject(new Error("PNG conversion failed"));
+          return;
         }
 
+        resolve(blob);
+      }, "image/png");
+    });
+
+    return blob;
+
+  } finally {
+    bitmap.close();
+  }
+}
+
+async function onAdd(files: File[]) {
+  for (const file of files) {
+    const item = reactive<Result>({
+      id: nextId++,
+      name: file.name.replace(/\.[^.]+$/, '') + ".png",
+      status: "converting",
+      originalSize: file.size
+    })
+    results.value.push(item)
+
+    try {
+      const blob = await jpegToPng(file)
+      item.url = URL.createObjectURL(blob);
+      item.newSize = blob.size;
+      item.status = "done";
+    } catch (error) {
+      console.error(error)
+      item.status = "error"
     }
+
+  }
 }
 
 
 function downloadAll() {
-    results.value.filter(result => result.status === "done" && result.url).forEach((result, index) => {
-        setTimeout(() => {
-            const a = document.createElement("a")
-            a.href = result.url!,
-                a.download = result.name,
-                a.click()
-        }, index * 200)
-    })
+  results.value.filter(result => result.status === "done" && result.url).forEach((result, index) => {
+    setTimeout(() => {
+      const a = document.createElement("a")
+      a.href = result.url!,
+        a.download = result.name,
+        a.click()
+    }, index * 200)
+  })
 }
 
 
 function onClear() {
-    //@ts-ignore
-    results.value.forEach(r => URL.revokeObjectURL(r.url));
-    results.value = [];
+  //@ts-ignore
+  results.value.forEach(r => URL.revokeObjectURL(r.url));
+  results.value = [];
 }
 onBeforeMount(onClear);
 const doneCount = computed(() => results.value.filter(r => r.status === 'done').length)
@@ -87,7 +95,7 @@ const doneCount = computed(() => results.value.filter(r => r.status === 'done').
     </div>
     <div id="slider-range-container"
       class="h-auto w-[95%] mx-auto relative overflow-hidden p-8 flex items-center justify-center flex-col">
-  
+
       <ul v-if="results.length" class="results  w-full h-auto relative overflow-hidden py-8 px-9">
         <li v-for="r in results" :key="r.id"
           class="result-row h-full w-full relative overflow-hidden py-4 px-5 flex flex-col items-center justify-center gap-3">
