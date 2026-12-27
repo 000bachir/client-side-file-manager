@@ -3,7 +3,7 @@ import type { Result } from '../ImageUtils/Results';
 import { LoadImage } from '../ImageUtils/loadImage';
 import { encode } from '@jsquash/avif';
 import { FormatSize } from '../ImageUtils/FormatSize';
-import DropZone from '../../components/DropZone.vue';
+import DropZone from '~/components/ui/DropZoneImage/DropZone.vue';
 let results = ref<Result[]>([])
 let nextId: number = 0
 
@@ -12,17 +12,15 @@ async function convertJpegToAvif(file: File): Promise<Blob> {
     if (!image) {
         throw new Error("No image has been found")
     }
-    if (!image.naturalHeight || !image.naturalWidth) {
-        throw new Error("Image dimension are incorrect")
-    }
+    
 
     const canvas: HTMLCanvasElement = document.createElement("canvas")
     if (!canvas ) {
         throw new Error("Canvas not found")
     }
     // setting the canvas dimensions 
-    canvas.width = image.naturalHeight; 
-    canvas.height = image.naturalHeight
+    canvas.width = image.width; 
+    canvas.height = image.height
     //canvas context 
     let ctx = canvas.getContext("2d")
     if (!ctx) throw new Error("No context from the canvas has been given")

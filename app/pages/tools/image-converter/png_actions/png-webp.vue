@@ -16,7 +16,7 @@ const downloadUrl = ref<string | null>(null)
 import { validateMessage } from '~/utils/validateMessage';
 import { LoadImage } from '../ImageUtils/loadImage'; 
 import type { Result } from '../ImageUtils/Results'; 
-import DropZone from '../../components/DropZone.vue'; 
+import DropZone from '~/components/ui/DropZoneImage/DropZone.vue'; 
 import { FormatSize } from '../ImageUtils/FormatSize'; 
 
 const results = ref<Result[]>([]);

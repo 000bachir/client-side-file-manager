@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import DropZone from '../../components/DropZone.vue';
+import DropZone from '~/components/ui/DropZoneImage/DropZone.vue';
 import { FormatSize } from '../ImageUtils/FormatSize.js';
 import type { Result } from '../ImageUtils/Results.js';
 import { LoadImage } from '../ImageUtils/loadImage';
 let results = ref<Result[]>([]);
-let nextId : number = 0;
+let nextId: number = 0;
 
 async function webpToPng(file: File): Promise<Blob> {
     const bitmap = await LoadImage(file)
@@ -103,7 +103,7 @@ const doneCount = computed(() => results.value.filter(r => r.status === 'done').
                     <span v-if="r.status === 'converting'" class="spinner" aria-label="Converting" />
                     <template v-else-if="r.status === 'done'">
                         <span class="result-size text-lg font-semibold text-center ">From :{{ FormatSize(r.originalSize)
-                            }} → To: {{
+                        }} → To: {{
                                 FormatSize(r.newSize!) }}</span><br>
                         <a class="btn" id="btn-1" :href="r.url" :download="r.name">Download</a>
                     </template>

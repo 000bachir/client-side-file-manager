@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DropZone from '../../components/DropZone.vue';
+import DropZone from '~/components/ui/DropZoneImage/DropZone.vue';
 import { FormatSize } from '../ImageUtils/FormatSize.js';
 import type { Result } from '../ImageUtils/Results.js';
 import { LoadImage } from '../ImageUtils/loadImage';

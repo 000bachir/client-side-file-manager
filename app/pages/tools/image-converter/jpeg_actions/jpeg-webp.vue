@@ -1,7 +1,7 @@
 <script setup lang="ts">
 
 import type { Result } from '../ImageUtils/Results';
-import DropZone from '../../components/DropZone.vue';
+import DropZone from '~/components/ui/DropZoneImage/DropZone.vue';
 import { FormatSize } from '../ImageUtils/FormatSize';
 import { LoadImage } from '../ImageUtils/loadImage';
 const results = ref<Result[]>([]);
@@ -13,17 +13,15 @@ async function jpegToWebp(file: File): Promise<Blob> {
     if (!image) {
         throw new Error("There is no image to process")
     }
-    if (!image.naturalHeight || !image.naturalWidth) {
-        throw new Error("Image dimension are incorrect")
-    }
+
 
     // create a canvas 
     const canvas: HTMLCanvasElement = document.createElement("canvas")
     if (!canvas) {
         throw new Error("Canvas element can not be found")
     }
-    canvas.width = image.naturalWidth;
-    canvas.height = image.naturalHeight;
+    canvas.width = image.width;
+    canvas.height = image.height;
     // getting the canvas context : 
     const ctx: CanvasRenderingContext2D | null = canvas.getContext("2d")
     if (!ctx) {

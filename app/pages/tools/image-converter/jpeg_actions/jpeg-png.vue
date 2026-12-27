@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import DropZone from '../../components/DropZone.vue';
+import DropZone from '~/components/ui/DropZoneImage/DropZone.vue';
 import type { Result } from '../ImageUtils/Results.js';
 import { FormatSize } from '../ImageUtils/FormatSize.js';
 let results = ref<Result[]>([]);

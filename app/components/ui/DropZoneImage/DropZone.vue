@@ -19,12 +19,15 @@ function HandleFiles(list: FileList | File[]) {
 
     for(const file of Array.from(list)){
         if(!file.type.startsWith("image/")){
-            errors.push(`${file.name} exceeds the 25mb limit`)
+            errors.push(`${file.name} doesn't appear to an image\n`)
         }else if (files.value.some(
             x => x.name === file.name && x.size === file.size && x.lastModified === file.lastModified 
         )){
             continue
-        }else {
+        }else if(file.size > MAX_SIZE){
+            errors.push(`${file.size} exceeds the 25mb limit\n`)
+        }
+        else {
             valid.push(file)
         }
     }
@@ -107,11 +110,9 @@ function OnfileSelect(event: Event) {
                     <li v-for="(f, i) in files" :key="i">{{ f.name }}</li>
                 </ul>
                 <button class="new-upload-btn" @click="fileInput?.click()">Upload New Images</button>
-                <!-- FIX: uses clearAll instead of files = [] -->
+                <!-- clearAll instead of files to an empty array -->
                 <button class="cancel-btn" @click="ClearAll">Cancel All</button>
-            </div>
-            <!-- FIX: removed the static #progressState block. It always rendered,
-                 had duplicate buttons, and nothing was connected to it. -->
+            </div>   
         </div>
     </div>
 </template>

@@ -1,12 +1,12 @@
 // need to fix the ui as well 
 
 <script setup lang="ts">
-import { IsValidPdfFile } from '~/utils/pdfUtils/IspdfFile.client';
+import { IsValidPdfFile } from '~/pages/tools/file-manager/pdf_utils/pdfUtils/IspdfFile.client';
 import * as pdfLibJs from "pdfjs-dist/legacy/build/pdf.mjs"
-import { CheckBrowserCapacity, CheckDevice } from '~/utils/pdfUtils/CheckBrowser';
-import { CheckPdfFileSize } from '~/utils/pdfUtils/CheckfileSize';
-import { IsPdfFileEncrypted } from '~/utils/pdfUtils/CheckEncryption.client';
-import { runOcrOnPdf, type OcrPageProgress } from '~/utils/pdfUtils/RunOcrOnPdf';
+import { CheckBrowserCapacity, CheckDevice } from '~/pages/tools/file-manager/pdf_utils/CheckBrowser';
+import { CheckPdfFileSize } from '~/pages/tools/file-manager/pdf_utils/pdfUtils/CheckfileSize';
+import { IsPdfFileEncrypted } from '~/pages/tools/file-manager/pdf_utils/pdfUtils/CheckEncryption.client';
+import { runOcrOnPdf, type OcrPageProgress } from '~/pages/tools/file-manager/pdf_utils/RunOcrOnPdf';
 const fileInput = ref<HTMLInputElement | null>(null);
 const filename = ref<string>("");
 const downloadUrl = ref<string | null>(null)

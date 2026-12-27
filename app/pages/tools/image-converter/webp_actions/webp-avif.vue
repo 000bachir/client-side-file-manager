@@ -11,7 +11,7 @@
  */
 
 
-import DropZone from '../../components/DropZone.vue';
+import DropZone from '~/components/ui/DropZoneImage/DropZone.vue';
 import { encode } from '@jsquash/avif';
 import { LoadImage } from '../ImageUtils/loadImage.js';
 import { FormatSize } from '../ImageUtils/FormatSize.js';
